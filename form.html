@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario con Base de Datos</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        input { margin: 5px 0; padding: 8px; width: 250px; }
+        button { padding: 8px 12px; }
+        table { margin-top: 20px; border-collapse: collapse; width: 400px; }
+        th, td { border: 1px solid #aaa; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>Registrar usuario</h1>
+    <form action="/agregar" method="post">
+        <input type="text" name="nombre" placeholder="Nombre" required><br>
+        <input type="email" name="correo" placeholder="Correo" required><br>
+        <button type="submit">Guardar</button>
+    </form>
+
+    <h2>Usuarios registrados</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+        </tr>
+        {% for usuario in usuarios %}
+        <tr>
+            <td>{{ usuario.id }}</td>
+            <td>{{ usuario.nombre }}</td>
+            <td>{{ usuario.correo }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
